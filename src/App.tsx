@@ -30,15 +30,43 @@ const FOTOS_MONOAMBIENTE = [
   alt: f.alt,
 }));
 
-const FOTOS_LIHUE = [
+const fotos = (carpeta: string, lista: { file: string; alt: string }[]) =>
+  lista.map((f) => ({
+    src: `${import.meta.env.BASE_URL}images/${carpeta}/${f.file}`,
+    alt: f.alt,
+  }));
+
+const FOTOS_LIHUE = fotos("lihue", [
+  { file: "exterior.jpg", alt: "Frente de la cabaña Lihue con galería y asador" },
   { file: "matrimonial.jpg", alt: "Habitación matrimonial de la cabaña Lihue" },
   { file: "2camas.jpg", alt: "Habitación con 2 camas individuales" },
   { file: "comedor-cocina.jpg", alt: "Comedor con mesa para 6 y cocina equipada" },
-  { file: "comedor-camas.jpg", alt: "Comedor con 2 camas, mesa ratona y TV" },
-].map((f) => ({
-  src: `${import.meta.env.BASE_URL}images/lihue/${f.file}`,
-  alt: f.alt,
-}));
+]);
+
+// Fotos propias de cada unidad (pisan las del grupo).
+const FOTOS_UNIDAD: Record<string, { src: string; alt: string }[]> = {
+  Cuyen: fotos("cuyen", [
+    { file: "comedor.jpg", alt: "Comedor de la cabaña Cuyen con vista a la habitación" },
+    { file: "comedor-cucheta.jpg", alt: "Cucheta y mesa en la cabaña Cuyen" },
+    { file: "cocina.jpg", alt: "Cocina equipada de la cabaña Cuyen" },
+  ]),
+  Hueful: fotos("hueful", [
+    { file: "comedor.jpg", alt: "Comedor y cocina de la cabaña Hueful" },
+  ]),
+  Mapu: fotos("mapu", [
+    { file: "exterior.jpg", alt: "Frente de la cabaña Mapu con galería y asador" },
+    { file: "habitacion.jpg", alt: "Habitación de la cabaña Mapu" },
+    { file: "comedor.jpg", alt: "Comedor con cocina de la cabaña Mapu" },
+  ]),
+  Lilen: [
+    FOTOS_MONOAMBIENTE[0],
+    ...fotos("lilen", [
+      { file: "interior.jpg", alt: "Monoambiente Lilen con cama matrimonial, cama individual y mesa" },
+      { file: "interior-cocina.jpg", alt: "Cocina, mesa y cama del monoambiente Lilen" },
+    ]),
+    FOTOS_MONOAMBIENTE[3],
+  ],
+};
 
 const GRUPOS = [
   {
@@ -120,7 +148,7 @@ const CABANAS = GRUPOS.flatMap((g) =>
     capacity: g.capacity,
     desc: g.desc,
     servicios: g.servicios,
-    fotos: g.fotos ?? FOTOS_MUESTRA,
+    fotos: FOTOS_UNIDAD[nombre] ?? g.fotos ?? FOTOS_MUESTRA,
   })),
 );
 

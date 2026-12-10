@@ -654,7 +654,7 @@ function CabanasSection() {
               key={fotoActual.src}
               src={fotoActual.src}
               alt={fotoActual.alt}
-              className="w-full h-full object-cover transition-opacity duration-500"
+              className="absolute inset-0 w-full h-full object-cover transition-opacity duration-500"
               style={{ opacity: 1 }}
             />
             <div

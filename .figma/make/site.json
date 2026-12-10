@@ -1,8 +1,11 @@
 {
-  "title": "Aldea Alentue Cabañas",
-  "description": "Cabañas en Santa Rosa de Calamuchita, entre el bosque nativo y las sierras de Córdoba.",
+  "title": "Aldea Alentue · Cabañas en Santa Rosa de Calamuchita",
+  "description": "Cabañas y monoambientes en Santa Rosa de Calamuchita, Córdoba. Piscina climatizada todo el año, parque de más de 6.800 m² y desayuno incluido.",
   "language": "es",
   "icons": {
     "icon": "/favicon.png"
+  },
+  "openGraph": {
+    "image": "https://diegocostanzo.github.io/Web_Aldea_Alentue/images/complejo/piscina-mate.jpg"
   }
 }

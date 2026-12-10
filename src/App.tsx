@@ -43,6 +43,30 @@ const FOTOS_LIHUE = fotos("lihue", [
   { file: "comedor-cocina.jpg", alt: "Comedor con mesa para 6 y cocina equipada" },
 ]);
 
+// Fotos propias de algunos monoambientes (se combinan con las del grupo).
+const MONO = {
+  exterior: {
+    src: `${import.meta.env.BASE_URL}images/monoambiente/exterior-antu-huilen.jpg`,
+    alt: "Frente del monoambiente con galería y asador bajo los árboles",
+  },
+  mahuenCama: {
+    src: `${import.meta.env.BASE_URL}images/monoambiente/mahuen-cama.jpg`,
+    alt: "Cama matrimonial del monoambiente Mahuen",
+  },
+  alunVentana: {
+    src: `${import.meta.env.BASE_URL}images/monoambiente/alun-ventana.jpg`,
+    alt: "Ventanal del monoambiente Alun con vista al parque",
+  },
+  interiorPiedra: {
+    src: `${import.meta.env.BASE_URL}images/lilen/interior.jpg`,
+    alt: "Monoambiente con cama matrimonial, cama individual y mesa",
+  },
+  aimeCama: {
+    src: `${import.meta.env.BASE_URL}images/monoambiente/aime-cama.jpg`,
+    alt: "Cama con toallas listas para recibirte en el monoambiente Aime",
+  },
+};
+
 // Fotos propias de cada unidad (pisan las del grupo).
 const FOTOS_UNIDAD: Record<string, { src: string; alt: string }[]> = {
   Cuyen: fotos("cuyen", [
@@ -52,6 +76,14 @@ const FOTOS_UNIDAD: Record<string, { src: string; alt: string }[]> = {
   ]),
   Hueful: fotos("hueful", [
     { file: "comedor.jpg", alt: "Comedor y cocina de la cabaña Hueful" },
+    { file: "habitacion.jpg", alt: "Habitación de la cabaña Hueful con cama matrimonial y cama individual" },
+  ]),
+  Alen: fotos("alen", [
+    { file: "habitacion.jpg", alt: "Habitación matrimonial de la cabaña Alen" },
+    { file: "comedor-cucheta.jpg", alt: "Comedor y cucheta de la cabaña Alen" },
+  ]),
+  Mahuida: fotos("mahuida", [
+    { file: "exterior.jpg", alt: "Frente de la cabaña Mahuida rodeada de parque" },
   ]),
   Mapu: fotos("mapu", [
     { file: "exterior.jpg", alt: "Frente de la cabaña Mapu con galería y asador" },
@@ -63,9 +95,15 @@ const FOTOS_UNIDAD: Record<string, { src: string; alt: string }[]> = {
     ...fotos("lilen", [
       { file: "interior.jpg", alt: "Monoambiente Lilen con cama matrimonial, cama individual y mesa" },
       { file: "interior-cocina.jpg", alt: "Cocina, mesa y cama del monoambiente Lilen" },
+      { file: "cocina-cama.jpg", alt: "Cocina equipada, mesa y cama del monoambiente Lilen" },
     ]),
-    FOTOS_MONOAMBIENTE[3],
   ],
+  Antu: [MONO.exterior, FOTOS_MONOAMBIENTE[1], FOTOS_MONOAMBIENTE[2], FOTOS_MONOAMBIENTE[3]],
+  Huilen: [MONO.exterior, FOTOS_MONOAMBIENTE[1], FOTOS_MONOAMBIENTE[2], FOTOS_MONOAMBIENTE[3]],
+  Mahuen: [FOTOS_MONOAMBIENTE[0], MONO.mahuenCama, FOTOS_MONOAMBIENTE[1], FOTOS_MONOAMBIENTE[3]],
+  Alun: [FOTOS_MONOAMBIENTE[0], FOTOS_MONOAMBIENTE[1], MONO.alunVentana, FOTOS_MONOAMBIENTE[2]],
+  Maiten: [FOTOS_MONOAMBIENTE[0], MONO.interiorPiedra, FOTOS_MONOAMBIENTE[3]],
+  Aime: [FOTOS_MONOAMBIENTE[0], MONO.interiorPiedra, MONO.aimeCama, FOTOS_MONOAMBIENTE[3]],
 };
 
 const GRUPOS = [

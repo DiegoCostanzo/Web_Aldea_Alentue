@@ -912,7 +912,7 @@ function EntornoSection() {
               Aldea Alentue está ubicada en Santa Rosa de Calamuchita, en las
               sierras de Córdoba, a 600 metros sobre el nivel del mar. Muy cerca
               corre el río, y la zona está rodeada de sierras y bosque nativo
-              de molle, espinillo, tabaquillo y palo blanco.
+              de molle, espinillo y palo blanco.
             </p>
             <p
               className="text-base leading-relaxed mb-10"
@@ -1551,7 +1551,7 @@ function Footer() {
             color: "var(--color-stone)",
           }}
         >
-          <span>© 2024 Aldea Alentue. Todos los derechos reservados.</span>
+          <span>© 2026 Aldea Alentue. Todos los derechos reservados.</span>
           <span style={{ fontFamily: "var(--font-display)", fontStyle: "italic" }}>
             Hecho con amor en las sierras.
           </span>

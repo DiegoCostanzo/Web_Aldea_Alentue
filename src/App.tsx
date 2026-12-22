@@ -97,7 +97,7 @@ const GRUPOS = [
 ];
 
 const COMPLEJO =
-  "En el complejo: piscina climatizada todo el año, hidromasaje, solárium y un parque de más de 6.800 m² con juegos para los más chicos.";
+  "En el complejo: piscina climatizada todo el año, hidromasaje, solárium y un amplio parque con juegos para los más chicos.";
 
 const TOTAL_UNIDADES = GRUPOS.reduce((total, g) => total + g.unidades, 0);
 
@@ -152,7 +152,7 @@ const FOTOS_COMPLEJO = fotos("complejo", [
 ]);
 
 const INSTALACIONES = [
-  { titulo: "Parque", desc: "Más de 6.800 m² para descansar a la sombra." },
+  { titulo: "Parque", desc: "Un amplio parque para descansar a la sombra." },
   { titulo: "Juegos y vóley", desc: "Juegos para los más chicos y red para armar partido." },
   { titulo: "Desayuno incluido", desc: "Para empezar el día sin apuro." },
   { titulo: "Cochera con asador", desc: "Cada unidad tiene su cochera y asador individual." },

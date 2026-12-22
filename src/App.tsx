@@ -1,115 +1,18 @@
 import { useState } from "react";
 
-// Fotos de muestra: se comparten entre todas las unidades hasta tener las reales.
-const FOTOS_MUESTRA = [
-  {
-    src: "https://images.unsplash.com/photo-1570793005386-840846445fed?w=800&h=600&fit=crop&auto=format",
-    alt: "Cabaña de madera entre árboles del bosque",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1631630259742-c0f0b17c6c10?w=800&h=600&fit=crop&auto=format",
-    alt: "Interior acogedor con estufa y sillones de madera",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1631941392209-70cad44ecfb7?w=800&h=600&fit=crop&auto=format",
-    alt: "Living con chimenea y ventanal al monte",
-  },
-  {
-    src: "https://images.unsplash.com/photo-1631756964162-25c8c07579b5?w=800&h=600&fit=crop&auto=format",
-    alt: "Salón amplio con ventanal a la naturaleza",
-  },
-];
-
-const FOTOS_MONOAMBIENTE = [
-  { file: "frente.jpg", alt: "Frente del monoambiente con galería, mesa y asador" },
-  { file: "interior.jpg", alt: "Monoambiente con cama matrimonial, cama individual y mesa" },
-  { file: "interior-huesped.jpg", alt: "Huésped descansando en el monoambiente" },
-  { file: "vista-sierras.jpg", alt: "Las sierras desde la ventana del monoambiente" },
-].map((f) => ({
-  src: `${import.meta.env.BASE_URL}images/monoambiente/${f.file}`,
-  alt: f.alt,
-}));
-
+// Todas las fotos llevan la marca de agua: se generan con scripts/marca-agua.py.
 const fotos = (carpeta: string, lista: { file: string; alt: string }[]) =>
   lista.map((f) => ({
     src: `${import.meta.env.BASE_URL}images/${carpeta}/${f.file}`,
     alt: f.alt,
   }));
 
-const FOTOS_LIHUE = fotos("lihue", [
-  { file: "exterior.jpg", alt: "Frente de la cabaña Lihue con galería y asador" },
-  { file: "matrimonial.jpg", alt: "Habitación matrimonial de la cabaña Lihue" },
-  { file: "2camas.jpg", alt: "Habitación con 2 camas individuales" },
-  { file: "comedor-cocina.jpg", alt: "Comedor con mesa para 6 y cocina equipada" },
-]);
-
-// Fotos propias de algunos monoambientes (se combinan con las del grupo).
-const MONO = {
-  exterior: {
-    src: `${import.meta.env.BASE_URL}images/monoambiente/exterior-antu-huilen.jpg`,
-    alt: "Frente del monoambiente con galería y asador bajo los árboles",
-  },
-  mahuenCama: {
-    src: `${import.meta.env.BASE_URL}images/monoambiente/mahuen-cama.jpg`,
-    alt: "Cama matrimonial del monoambiente Mahuen",
-  },
-  alunVentana: {
-    src: `${import.meta.env.BASE_URL}images/monoambiente/alun-ventana.jpg`,
-    alt: "Ventanal del monoambiente Alun con vista al parque",
-  },
-  interiorPiedra: {
-    src: `${import.meta.env.BASE_URL}images/lilen/interior.jpg`,
-    alt: "Monoambiente con cama matrimonial, cama individual y mesa",
-  },
-  aimeCama: {
-    src: `${import.meta.env.BASE_URL}images/monoambiente/aime-cama.jpg`,
-    alt: "Cama con toallas listas para recibirte en el monoambiente Aime",
-  },
-};
-
-// Fotos propias de cada unidad (pisan las del grupo).
-const FOTOS_UNIDAD: Record<string, { src: string; alt: string }[]> = {
-  Cuyen: fotos("cuyen", [
-    { file: "comedor.jpg", alt: "Comedor de la cabaña Cuyen con vista a la habitación" },
-    { file: "comedor-cucheta.jpg", alt: "Cucheta y mesa en la cabaña Cuyen" },
-    { file: "cocina.jpg", alt: "Cocina equipada de la cabaña Cuyen" },
-  ]),
-  Hueful: fotos("hueful", [
-    { file: "comedor.jpg", alt: "Comedor y cocina de la cabaña Hueful" },
-    { file: "habitacion.jpg", alt: "Habitación de la cabaña Hueful con cama matrimonial y cama individual" },
-  ]),
-  Alen: fotos("alen", [
-    { file: "habitacion.jpg", alt: "Habitación matrimonial de la cabaña Alen" },
-    { file: "comedor-cucheta.jpg", alt: "Comedor y cucheta de la cabaña Alen" },
-  ]),
-  Mahuida: fotos("mahuida", [
-    { file: "exterior.jpg", alt: "Frente de la cabaña Mahuida rodeada de parque" },
-  ]),
-  Mapu: fotos("mapu", [
-    { file: "exterior.jpg", alt: "Frente de la cabaña Mapu con galería y asador" },
-    { file: "habitacion.jpg", alt: "Habitación de la cabaña Mapu" },
-    { file: "comedor.jpg", alt: "Comedor con cocina de la cabaña Mapu" },
-  ]),
-  Lilen: [
-    FOTOS_MONOAMBIENTE[0],
-    ...fotos("lilen", [
-      { file: "interior.jpg", alt: "Monoambiente Lilen con cama matrimonial, cama individual y mesa" },
-      { file: "interior-cocina.jpg", alt: "Cocina, mesa y cama del monoambiente Lilen" },
-      { file: "cocina-cama.jpg", alt: "Cocina equipada, mesa y cama del monoambiente Lilen" },
-    ]),
-  ],
-  Antu: [MONO.exterior, FOTOS_MONOAMBIENTE[1], FOTOS_MONOAMBIENTE[2], FOTOS_MONOAMBIENTE[3]],
-  Huilen: [MONO.exterior, FOTOS_MONOAMBIENTE[1], FOTOS_MONOAMBIENTE[2], FOTOS_MONOAMBIENTE[3]],
-  Mahuen: [FOTOS_MONOAMBIENTE[0], MONO.mahuenCama, FOTOS_MONOAMBIENTE[1], FOTOS_MONOAMBIENTE[3]],
-  Alun: [FOTOS_MONOAMBIENTE[0], FOTOS_MONOAMBIENTE[1], MONO.alunVentana, FOTOS_MONOAMBIENTE[2]],
-  Maiten: [FOTOS_MONOAMBIENTE[0], MONO.interiorPiedra, FOTOS_MONOAMBIENTE[3]],
-  Aime: [FOTOS_MONOAMBIENTE[0], MONO.interiorPiedra, MONO.aimeCama, FOTOS_MONOAMBIENTE[3]],
-};
-
+// Se muestran por capacidad, sin el nombre de cada unidad (pedido del cliente).
 const GRUPOS = [
   {
-    label: "Cabañas para 4",
-    tipo: "Cabaña",
+    label: "Cabaña para 4",
+    name: "Cabaña para 4 personas",
+    unidades: 3,
     capacity: "4 personas",
     desc: "Un refugio pensado para vos y tu familia o amigos, con todas las comodidades para descansar en las sierras.",
     servicios: [
@@ -121,11 +24,16 @@ const GRUPOS = [
       "Habitación matrimonial + cucheta",
       "Cochera con asador individual",
     ],
-    nombres: ["Cuyen", "Hueful", "Mapu"],
+    fotos: fotos("para-4", [
+      { file: "exterior.jpg", alt: "Frente de una cabaña para 4 con galería y asador" },
+      { file: "cocina.jpg", alt: "Comedor y cocina equipada" },
+      { file: "comedor.jpg", alt: "Comedor con vista a la habitación" },
+    ]),
   },
   {
-    label: "Cabañas para 4 + 1",
-    tipo: "Cabaña",
+    label: "Cabaña para 4 + 1",
+    name: "Cabaña para 4 + 1 personas",
+    unidades: 2,
     capacity: "4 personas + 1 cama adicional",
     desc: "Un refugio para cuatro, con lugar para uno más: ideal para la familia o los amigos que quieren compartir las sierras.",
     servicios: [
@@ -137,11 +45,16 @@ const GRUPOS = [
       "Cama adicional para un quinto huésped",
       "Cochera con asador individual",
     ],
-    nombres: ["Alen", "Mahuida"],
+    fotos: fotos("para-4-1", [
+      { file: "exterior.jpg", alt: "Frente de una cabaña para 4 + 1 rodeada de parque" },
+      { file: "habitacion.jpg", alt: "Habitación con cama matrimonial y cama adicional" },
+      { file: "cucheta.jpg", alt: "Comedor con cucheta y habitación matrimonial al fondo" },
+    ]),
   },
   {
     label: "Cabaña para 6",
-    tipo: "Cabaña",
+    name: "Cabaña para 6 personas",
+    unidades: 1,
     capacity: "6 personas",
     desc: "Nuestra cabaña más amplia, perfecta para disfrutar momentos inolvidables con tu familia o amigos.",
     servicios: [
@@ -154,12 +67,17 @@ const GRUPOS = [
       "Calefacción en ambas habitaciones",
       "Cochera con asador individual",
     ],
-    nombres: ["Lihue"],
-    fotos: FOTOS_LIHUE,
+    fotos: fotos("para-6", [
+      { file: "exterior.jpg", alt: "Frente de la cabaña para 6 con galería y asador" },
+      { file: "matrimonial.jpg", alt: "Habitación matrimonial" },
+      { file: "2camas.jpg", alt: "Habitación con 2 camas individuales" },
+      { file: "comedor-cocina.jpg", alt: "Comedor con mesa para 6 y cocina equipada" },
+    ]),
   },
   {
-    label: "Monoambientes para 2/3",
-    tipo: "Monoambiente",
+    label: "Monoambiente para 2/3",
+    name: "Monoambiente para 2 o 3 personas",
+    unidades: 7,
     capacity: "2 a 3 personas",
     desc: "Un lugar encantador para una escapada en las sierras. Todo lo que necesitás para una estadía inolvidable.",
     servicios: [
@@ -169,39 +87,74 @@ const GRUPOS = [
       "Calefacción y aire acondicionado",
       "Cochera con asador individual",
     ],
-    nombres: ["Antu", "Huilen", "Mahuen", "Alun", "Maiten", "Lilen", "Aime"],
-    fotos: FOTOS_MONOAMBIENTE,
+    fotos: fotos("monoambientes", [
+      { file: "exterior.jpg", alt: "Frente de un monoambiente con galería y asador bajo los árboles" },
+      { file: "interior.jpg", alt: "Monoambiente con cama matrimonial, cama individual y mesa" },
+      { file: "interior-2.jpg", alt: "Monoambiente luminoso con techo de madera" },
+      { file: "cocina.jpg", alt: "Cocina equipada, mesa y cama" },
+    ]),
   },
 ];
 
 const COMPLEJO =
-  "En el complejo: piscina climatizada todo el año y un parque de más de 6.800 m² con juegos para los más chicos.";
+  "En el complejo: piscina climatizada todo el año, hidromasaje, solárium y un parque de más de 6.800 m² con juegos para los más chicos.";
 
-const CABANAS = GRUPOS.flatMap((g) =>
-  g.nombres.map((nombre) => ({
-    nombre,
-    name: `${g.tipo} ${nombre}`,
-    grupo: g.label,
-    tipo: g.tipo,
-    capacity: g.capacity,
-    desc: g.desc,
-    servicios: g.servicios,
-    fotos: FOTOS_UNIDAD[nombre] ?? g.fotos ?? FOTOS_MUESTRA,
-  })),
-);
+const TOTAL_UNIDADES = GRUPOS.reduce((total, g) => total + g.unidades, 0);
 
-const FOTOS_COMPLEJO = [
-  { file: "piscina-mate.jpg", alt: "Mates en el borde de la piscina climatizada cubierta" },
-  { file: "parque-juegos.jpg", alt: "Parque con juegos para chicos entre las cabañas y las sierras" },
-  { file: "solarium-reposera.jpg", alt: "Reposera al sol en el solárium junto al parque" },
-  { file: "desayuno.jpg", alt: "Desayuno con medialunas y facturas servido en la cabaña" },
+const ESPACIOS_PILETA = [
+  {
+    label: "Pileta",
+    titulo: "Pileta climatizada",
+    desc: "Cubierta y vidriada, con vista al parque: grandes y chicos la disfrutan en cualquier época, aunque afuera refresque.",
+    detalles: ["Climatizada todo el año", "Cubierta y vidriada", "Para grandes y chicos"],
+    fotos: fotos("pileta", [
+      { file: "salto.jpg", alt: "Huéspedes jugando y saltando a la pileta climatizada cubierta" },
+      { file: "pelota.jpg", alt: "Juegos con pelota en la pileta" },
+      { file: "amigas.jpg", alt: "Tres huéspedes en el borde de la pileta" },
+      { file: "juegos.jpg", alt: "Tarde de juegos en la pileta cubierta" },
+      { file: "mates.jpg", alt: "Mates en el borde de la pileta" },
+      { file: "vista-pileta.jpg", alt: "Vista general de la pileta cubierta y vidriada" },
+    ]),
+  },
+  {
+    label: "Solárium",
+    titulo: "Solárium",
+    desc: "Reposeras al sol, al lado de la pileta y con las sierras de fondo. El lugar para no hacer nada.",
+    detalles: ["Reposeras al aire libre", "Vista a las sierras", "Junto a la pileta"],
+    fotos: fotos("pileta", [
+      { file: "solarium.jpg", alt: "Pareja tomando sol en las reposeras del solárium" },
+      { file: "solarium-pareja.jpg", alt: "Charla al sol en las reposeras" },
+      { file: "solarium-amigos.jpg", alt: "Amigos en el solárium con las sierras de fondo" },
+      { file: "solarium-grupo.jpg", alt: "Grupo de amigos en el pasto del solárium" },
+      { file: "solarium-sierras.jpg", alt: "Lectura en la reposera frente a las sierras" },
+      { file: "solarium-reposera.jpg", alt: "Descanso en las reposeras junto a la pileta vidriada" },
+    ]),
+  },
+  {
+    label: "Hidromasaje",
+    titulo: "Hidromasaje",
+    desc: "Un espacio aparte, al lado de la pileta y bajo techo, para aflojar el cuerpo después de un día de sierras.",
+    detalles: ["Junto a la pileta", "Bajo techo", "Ideal para relajarse"],
+    fotos: fotos("pileta", [
+      { file: "hidromasaje.jpg", alt: "Pareja en el hidromasaje, junto a la pileta cubierta" },
+      { file: "hidromasaje-pareja.jpg", alt: "Charla en el borde del hidromasaje" },
+      { file: "hidromasaje-relax.jpg", alt: "Relax en el hidromasaje con la pileta de fondo" },
+      { file: "hidromasaje-vista.jpg", alt: "Vista completa del hidromasaje y la pileta" },
+    ]),
+  },
 ];
 
+const FOTOS_COMPLEJO = fotos("complejo", [
+  { file: "parque-familia.jpg", alt: "Familia en el parque, junto a los juegos para chicos" },
+  { file: "vista-aerea.jpg", alt: "Vista aérea del complejo, con las cabañas entre los árboles" },
+  { file: "lectura.jpg", alt: "Huésped leyendo en un banco del parque" },
+  { file: "merienda.jpg", alt: "Merienda con pastafrola y jugo en una mesa del parque" },
+]);
 
 const INSTALACIONES = [
-  { titulo: "Piscina climatizada", desc: "Cubierta, vidriada y abierta todo el año." },
-  { titulo: "Solárium", desc: "Reposeras al sol con vista a las sierras." },
-  { titulo: "Parque", desc: "Más de 6.800 m² con juegos para los más chicos." },
+  { titulo: "Parque", desc: "Más de 6.800 m² para descansar a la sombra." },
+  { titulo: "Juegos y vóley", desc: "Juegos para los más chicos y red para armar partido." },
+  { titulo: "Desayuno incluido", desc: "Para empezar el día sin apuro." },
   { titulo: "Cochera con asador", desc: "Cada unidad tiene su cochera y asador individual." },
 ];
 
@@ -230,105 +183,24 @@ const AMENITIES = [
   { icon: "🌙", label: "Cielo sin contaminación lumínica" },
 ];
 
-/** Isotipo flor de loto — recortado del arte real del manual de marca Alentue. */
-function LotusIcon({
-  light = true,
-  height = 24,
-}: {
-  light?: boolean;
-  height?: number;
-}) {
-  const src = light
-    ? `${import.meta.env.BASE_URL}logo/lotus-blanco.png`
-    : `${import.meta.env.BASE_URL}logo/lotus-bordo.png`;
-  return (
-    <img
-      src={src}
-      alt=""
-      aria-hidden="true"
-      style={{ height, width: "auto", display: "block" }}
-    />
-  );
-}
+const SECCIONES = ["Cabañas", "Pileta", "Complejo", "Entorno", "Reservas", "Contacto"];
 
-/** Badge de submarca ("CABAÑAS"), equivalente al recuadro "POSADA" del manual. */
-function SubmarkBadge({
-  children,
-  compact = false,
-}: {
-  children: string;
-  compact?: boolean;
-}) {
-  return (
-    <span
-      className={compact ? "px-2 py-0.5 text-[0.65rem]" : "px-3 py-1 text-sm"}
-      style={{
-        background: "var(--color-forest)",
-        color: "var(--color-warm-white)",
-        fontFamily: "var(--font-display)",
-        letterSpacing: "0.08em",
-        borderRadius: "2px",
-        display: "inline-block",
-        width: "fit-content",
-        textTransform: "uppercase",
-      }}
-    >
-      {children}
-    </span>
-  );
-}
-
-/** Claim en arco ("SIERRAS DE CÓRDOBA"), como el "ALOJAMIENTO BOUTIQUE" del manual. Solo para el lockup completo (footer). */
-function ArcClaim({
-  text,
-  color = "var(--color-earth-light)",
-  size = 100,
-}: {
-  text: string;
-  color?: string;
-  size?: number;
-}) {
-  const pathId = "arc-claim-path";
-  return (
-    <svg width={size} height={size} viewBox="0 0 100 100" aria-hidden="true">
-      <path
-        id={pathId}
-        d="M 8 62 A 42 42 0 1 1 92 62"
-        fill="none"
-      />
-      <text
-        fill={color}
-        fontSize="9.5"
-        letterSpacing="1.5"
-        style={{ fontFamily: "var(--font-body)", fontWeight: 600 }}
-      >
-        <textPath href={`#${pathId}`} startOffset="50%" textAnchor="middle">
-          {text.toUpperCase()}
-        </textPath>
-      </text>
-    </svg>
-  );
-}
-
-/** Isologo Aldea Alentue — Cabañas. variant="compact" para el nav, "full" para el footer.
- *  Composición fiel al manual de marca: wordmark + submarca en bordó a la izquierda,
- *  isotipo + claim en arco (verde) a la derecha. */
-function Logo({
-  variant = "compact",
-}: {
-  variant?: "compact" | "full";
-}) {
-  const wordmarkSrc = `${import.meta.env.BASE_URL}logo/alentue-bordo.png`;
-  const wordmarkHeight = variant === "full" ? 40 : 24;
-  const iconHeight = variant === "full" ? 44 : 26;
-
+/** Logo de Aldea Alentue (cabañas). El de la flor de loto es el de la posada: no usarlo acá. */
+function Logo() {
   return (
     <div className="flex items-center gap-3">
-      <div className="flex flex-col leading-none gap-2">
-        <img src={wordmarkSrc} alt="Alentue" style={{ height: wordmarkHeight, width: "auto" }} />
-        <SubmarkBadge compact={variant !== "full"}>Cabañas</SubmarkBadge>
-      </div>
-      <LotusIcon light={false} height={iconHeight} />
+      <img
+        src={`${import.meta.env.BASE_URL}logo/aldea-crema.svg`}
+        alt=""
+        aria-hidden="true"
+        className="h-[72px] md:h-[84px] w-auto"
+      />
+      <span
+        className="text-xl md:text-2xl leading-none"
+        style={{ fontFamily: "var(--font-display)", color: "var(--color-cream)" }}
+      >
+        Aldea Alentue
+      </span>
     </div>
   );
 }
@@ -344,7 +216,7 @@ function Nav() {
         className="absolute inset-0 pointer-events-none"
         style={{
           background:
-            "linear-gradient(to bottom, rgba(30,30,26,0.6) 0%, transparent 100%)",
+            "linear-gradient(to bottom, rgba(38,20,18,0.85) 0%, rgba(38,20,18,0.6) 65%, transparent 100%)",
         }}
       />
       <a
@@ -352,12 +224,12 @@ function Nav() {
         className="relative z-10"
         style={{ textDecoration: "none" }}
       >
-        <Logo variant="full" />
+        <Logo />
       </a>
 
       {/* Desktop links */}
       <div className="relative z-10 hidden md:flex items-center gap-8">
-        {["Cabañas", "Complejo", "Entorno", "Reservas", "Contacto"].map((item) => (
+        {SECCIONES.map((item) => (
           <a
             key={item}
             href={`#${item.toLowerCase()}`}
@@ -420,7 +292,7 @@ function Nav() {
           style={{ background: "var(--color-charcoal)" }}
           onClick={() => setOpen(false)}
         >
-          {["Cabañas", "Complejo", "Entorno", "Reservas", "Contacto"].map((item) => (
+          {SECCIONES.map((item) => (
             <a
               key={item}
               href={`#${item.toLowerCase()}`}
@@ -447,8 +319,8 @@ function Hero() {
       className="relative min-h-screen flex items-end overflow-hidden"
     >
       <img
-        src={`${import.meta.env.BASE_URL}images/hero-sierras.jpg`}
-        alt="Sierras de Córdoba — colinas verdes al atardecer"
+        src={`${import.meta.env.BASE_URL}images/hero-aldea.jpg`}
+        alt="Vista aérea de Aldea Alentue, con las cabañas entre los árboles y las sierras de fondo"
         className="absolute inset-0 w-full h-full object-cover"
         style={{ objectPosition: "center 40%" }}
       />
@@ -456,7 +328,7 @@ function Hero() {
         className="absolute inset-0"
         style={{
           background:
-            "linear-gradient(to top, rgba(30,30,26,0.85) 0%, rgba(30,30,26,0.3) 55%, transparent 100%)",
+            "linear-gradient(to right, rgba(30,30,26,0.65) 0%, rgba(30,30,26,0.45) 40%, transparent 75%), linear-gradient(to top, rgba(30,30,26,0.75) 0%, rgba(30,30,26,0.15) 55%, transparent 100%)",
         }}
       />
 
@@ -467,7 +339,7 @@ function Hero() {
       >
         <span
           className="text-xs tracking-[0.3em] uppercase"
-          style={{ color: "var(--color-stone-light)", opacity: 0.7 }}
+          style={{ color: "var(--color-cream)", textShadow: "0 0 6px rgba(30,30,26,0.9)" }}
         >
           Santa Rosa de Calamuchita · Córdoba · Argentina
         </span>
@@ -477,7 +349,7 @@ function Hero() {
         />
       </div>
 
-      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 pb-20 md:pb-28 pt-28 md:pt-0">
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-12 pb-20 md:pb-28 pt-28 md:pt-32">
 
         <h1
           className="text-5xl md:text-7xl lg:text-8xl leading-none mb-6"
@@ -493,8 +365,8 @@ function Hero() {
           className="text-lg md:text-xl max-w-lg mb-10 leading-relaxed"
           style={{ color: "var(--color-stone-light)", fontWeight: 300 }}
         >
-          Cabañas de madera y piedra en las Sierras de Córdoba, en un lugar
-          tranquilo y cerca del río. Desconectate. Respirá.
+          Cabañas al pie de las sierras de Calamuchita, en un lugar tranquilo
+          y cerca del río. Desconectate. Respirá.
         </p>
         <div className="flex flex-wrap gap-4">
           <a
@@ -548,7 +420,7 @@ function Hero() {
           style={{ borderTop: "1px solid rgba(245,240,232,0.15)" }}
         >
           {[
-            { n: String(CABANAS.length), label: "Cabañas" },
+            { n: String(TOTAL_UNIDADES), label: "Cabañas" },
             { n: "600", label: "msnm" },
             { n: "6+", label: "años" },
           ].map(({ n, label }) => (
@@ -579,7 +451,7 @@ function Hero() {
 function CabanasSection() {
   const [active, setActive] = useState(0);
   const [foto, setFoto] = useState(0);
-  const cab = CABANAS[active];
+  const cab = GRUPOS[active];
   const fotoActual = cab.fotos[foto];
 
   const elegir = (i: number) => {
@@ -614,14 +486,14 @@ function CabanasSection() {
             className="md:max-w-xs text-sm leading-relaxed"
             style={{ color: "var(--color-bark)", fontWeight: 300 }}
           >
-            Cada cabaña es única, construida con materiales del lugar y diseñada
-            para integrarse al paisaje serrano.
+            Cabañas y monoambientes con todo lo que necesitás para descansar,
+            en un parque arbolado al pie de las sierras.
           </p>
         </div>
 
         {/* Selector tabs */}
         <div className="flex gap-2 flex-wrap mb-8">
-          {CABANAS.map((c, i) => (
+          {GRUPOS.map((c, i) => (
             <button
               key={c.name}
               onClick={() => elegir(i)}
@@ -635,7 +507,7 @@ function CabanasSection() {
                 cursor: "pointer",
               }}
             >
-              {c.nombre}
+              {c.label}
             </button>
           ))}
         </div>
@@ -665,7 +537,7 @@ function CabanasSection() {
                 borderRadius: "2px",
               }}
             >
-              {cab.grupo}
+              {cab.label}
             </div>
           </div>
 
@@ -791,21 +663,226 @@ function CabanasSection() {
   );
 }
 
-function ComplejoSection() {
-  const foto = (f: (typeof FOTOS_COMPLEJO)[number], className: string) => (
-    <div
-      className={`relative overflow-hidden ${className}`}
-      style={{ borderRadius: "4px", background: "var(--color-stone-light)" }}
-    >
-      <img
-        src={`${import.meta.env.BASE_URL}images/complejo/${f.file}`}
-        alt={f.alt}
-        loading="lazy"
-        className="w-full h-full object-cover"
-      />
+/** Mosaico de 4 fotos: una grande, una ancha y dos chicas. */
+function Mosaico({ fotos }: { fotos: { src: string; alt: string }[] }) {
+  const tamanos = [
+    "col-span-2 md:row-span-2 h-64 md:h-auto",
+    "col-span-2 h-48 md:h-auto",
+    "h-36 md:h-auto",
+    "h-36 md:h-auto",
+  ];
+  return (
+    <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-3 md:h-[480px]">
+      {fotos.map((f, i) => (
+        <div
+          key={f.src}
+          className={`relative overflow-hidden ${tamanos[i]}`}
+          style={{ borderRadius: "4px", background: "var(--color-stone-light)" }}
+        >
+          <img src={f.src} alt={f.alt} loading="lazy" className="w-full h-full object-cover" />
+        </div>
+      ))}
     </div>
   );
+}
 
+function PiletaSection() {
+  const [active, setActive] = useState(0);
+  const [foto, setFoto] = useState(0);
+  const [toqueX, setToqueX] = useState<number | null>(null);
+  const espacio = ESPACIOS_PILETA[active];
+  const fotoActual = espacio.fotos[foto];
+
+  const elegir = (i: number) => {
+    setActive(i);
+    setFoto(0);
+  };
+
+  // Al terminar las fotos de un espacio, sigue con el siguiente.
+  const pasar = (paso: 1 | -1) => {
+    const siguiente = foto + paso;
+    if (siguiente >= 0 && siguiente < espacio.fotos.length) {
+      setFoto(siguiente);
+      return;
+    }
+    const total = ESPACIOS_PILETA.length;
+    const otro = (active + paso + total) % total;
+    setActive(otro);
+    setFoto(paso === 1 ? 0 : ESPACIOS_PILETA[otro].fotos.length - 1);
+  };
+
+  return (
+    <section
+      id="pileta"
+      className="py-20 md:py-32"
+      style={{ background: "var(--color-forest)" }}
+    >
+      <div className="max-w-6xl mx-auto px-6 md:px-12">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+          <div>
+            <span
+              className="text-xs tracking-[0.3em] uppercase"
+              style={{ color: "var(--color-stone-light)" }}
+            >
+              Pileta · Solárium · Hidromasaje
+            </span>
+            <h2 className="text-4xl md:text-5xl mt-2" style={{ color: "var(--color-cream)" }}>
+              Verano todo el año
+            </h2>
+          </div>
+          <p
+            className="md:max-w-xs text-sm leading-relaxed"
+            style={{ color: "var(--color-stone-light)" }}
+          >
+            Pileta climatizada, solárium e hidromasaje: el corazón de Alentue,
+            para disfrutar en cualquier época.
+          </p>
+        </div>
+
+        {/* Selector */}
+        <div className="flex gap-2 flex-wrap mb-6">
+          {ESPACIOS_PILETA.map((e, i) => (
+            <button
+              key={e.label}
+              onClick={() => elegir(i)}
+              className="px-4 py-2 text-sm font-medium transition-all duration-200"
+              style={{
+                borderRadius: "2px",
+                border: "1px solid",
+                borderColor: active === i ? "var(--color-cream)" : "var(--color-forest-light)",
+                background: active === i ? "var(--color-cream)" : "transparent",
+                color: active === i ? "var(--color-forest)" : "var(--color-cream)",
+                cursor: "pointer",
+              }}
+            >
+              {e.label}
+            </button>
+          ))}
+        </div>
+
+        {/* Foto + info */}
+        <div className="grid md:grid-cols-5 overflow-hidden" style={{ borderRadius: "4px" }}>
+          <div
+            className="relative h-72 md:h-[440px] md:col-span-3 overflow-hidden"
+            style={{ background: "var(--color-stone-light)", touchAction: "pan-y" }}
+            onTouchStart={(e) => setToqueX(e.touches[0].clientX)}
+            onTouchEnd={(e) => {
+              if (toqueX === null) return;
+              const recorrido = e.changedTouches[0].clientX - toqueX;
+              if (Math.abs(recorrido) > 40) pasar(recorrido < 0 ? 1 : -1);
+              setToqueX(null);
+            }}
+          >
+            <img
+              key={fotoActual.src}
+              src={fotoActual.src}
+              alt={fotoActual.alt}
+              loading="lazy"
+              className="absolute inset-0 w-full h-full object-cover"
+            />
+            {([-1, 1] as const).map((paso) => (
+              <button
+                key={paso}
+                onClick={() => pasar(paso)}
+                aria-label={paso === 1 ? "Foto siguiente" : "Foto anterior"}
+                className={`absolute top-1/2 -translate-y-1/2 flex items-center justify-center w-11 h-11 text-xl ${
+                  paso === 1 ? "right-3" : "left-3"
+                }`}
+                style={{
+                  background: "rgba(38,20,18,0.6)",
+                  color: "var(--color-cream)",
+                  borderRadius: "2px",
+                  cursor: "pointer",
+                }}
+              >
+                {paso === 1 ? "→" : "←"}
+              </button>
+            ))}
+          </div>
+
+          <div
+            className="md:col-span-2 flex flex-col justify-between gap-8 p-8 md:p-10"
+            style={{ background: "var(--color-cream)" }}
+          >
+            <div>
+              <h3 className="text-3xl mb-3" style={{ color: "var(--color-charcoal)" }}>
+                {espacio.titulo}
+              </h3>
+              <p
+                className="text-base leading-relaxed mb-5"
+                style={{ color: "var(--color-bark)", fontWeight: 300 }}
+              >
+                {espacio.desc}
+              </p>
+              <ul className="flex flex-col gap-2">
+                {espacio.detalles.map((d) => (
+                  <li
+                    key={d}
+                    className="flex items-start gap-2 text-sm leading-snug"
+                    style={{ color: "var(--color-charcoal)" }}
+                  >
+                    <span
+                      aria-hidden
+                      className="shrink-0 mt-[0.45em]"
+                      style={{
+                        width: 5,
+                        height: 5,
+                        background: "var(--color-forest)",
+                        transform: "rotate(45deg)",
+                      }}
+                    />
+                    {d}
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <a
+              href="#reservas"
+              className="self-start px-6 py-3 text-sm font-medium tracking-wide"
+              style={{
+                background: "var(--color-forest)",
+                color: "var(--color-cream)",
+                textDecoration: "none",
+                borderRadius: "2px",
+              }}
+            >
+              Reservar mi estadía
+            </a>
+          </div>
+        </div>
+
+        {/* Galería del espacio activo */}
+        <div className="grid grid-cols-3 md:grid-cols-6 gap-3 mt-4">
+          {espacio.fotos.map((f, i) => (
+            <button
+              key={f.src}
+              onClick={() => setFoto(i)}
+              className="relative overflow-hidden"
+              style={{
+                height: 100,
+                borderRadius: "2px",
+                outline: foto === i ? "2px solid var(--color-cream)" : "none",
+                outlineOffset: 2,
+                background: "var(--color-stone-light)",
+                cursor: "pointer",
+              }}
+            >
+              <img
+                src={f.src}
+                alt={f.alt}
+                loading="lazy"
+                className="w-full h-full object-cover"
+                style={{ opacity: foto === i ? 1 : 0.7, transition: "opacity 0.2s" }}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function ComplejoSection() {
   return (
     <section
       id="complejo"
@@ -838,13 +915,7 @@ function ComplejoSection() {
           </p>
         </div>
 
-        {/* Mosaico de fotos */}
-        <div className="grid grid-cols-2 md:grid-cols-4 md:grid-rows-2 gap-3 md:h-[480px]">
-          {foto(FOTOS_COMPLEJO[0], "col-span-2 md:row-span-2 h-64 md:h-auto")}
-          {foto(FOTOS_COMPLEJO[1], "col-span-2 h-48 md:h-auto")}
-          {foto(FOTOS_COMPLEJO[2], "h-36 md:h-auto")}
-          {foto(FOTOS_COMPLEJO[3], "h-36 md:h-auto")}
-        </div>
+        <Mosaico fotos={FOTOS_COMPLEJO} />
 
         {/* Instalaciones */}
         <div className="grid sm:grid-cols-2 md:grid-cols-4 gap-8 mt-12">
@@ -1283,13 +1354,9 @@ function ReservasSection() {
                     >
                       <option value="">Sin preferencia</option>
                       {GRUPOS.map((g) => (
-                        <optgroup key={g.label} label={g.label}>
-                          {CABANAS.filter((c) => c.grupo === g.label).map((c) => (
-                            <option key={c.name} value={c.name}>
-                              {c.name}
-                            </option>
-                          ))}
-                        </optgroup>
+                        <option key={g.name} value={g.name}>
+                          {g.name}
+                        </option>
                       ))}
                     </select>
                   </div>
@@ -1448,7 +1515,7 @@ function Footer() {
         <div className="grid md:grid-cols-3 gap-10 mb-12">
           <div>
             <div className="mb-8">
-              <Logo variant="full" />
+              <Logo />
             </div>
             <p
               className="text-sm leading-relaxed"
@@ -1466,7 +1533,7 @@ function Footer() {
               Navegación
             </div>
             <div className="flex flex-col gap-2">
-              {["Inicio", "Cabañas", "Complejo", "Entorno", "Reservas", "Contacto"].map(
+              {["Inicio", ...SECCIONES].map(
                 (item) => (
                   <a
                     key={item}
@@ -1567,6 +1634,7 @@ export default function App() {
       <Nav />
       <Hero />
       <CabanasSection />
+      <PiletaSection />
       <ComplejoSection />
       <EntornoSection />
       <ReservasSection />

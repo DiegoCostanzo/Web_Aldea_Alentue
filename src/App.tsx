@@ -26,6 +26,7 @@ const GRUPOS = [
     ],
     fotos: fotos("para-4", [
       { file: "exterior.jpg", alt: "Frente de una cabaña para 4 con galería y asador" },
+      { file: "cucheta.jpg", alt: "Comedor con cucheta y habitación matrimonial al fondo" },
       { file: "cocina.jpg", alt: "Comedor y cocina equipada" },
       { file: "comedor.jpg", alt: "Comedor con vista a la habitación" },
     ]),
@@ -42,6 +43,7 @@ const GRUPOS = [
       "Vajilla completa",
       "Aire frío/calor",
       "Calefacción en comedor y habitación",
+      "Habitación matrimonial + cucheta",
       "Cama adicional para un quinto huésped",
       "Cochera con asador individual",
     ],

@@ -26,6 +26,7 @@ const GRUPOS = [
     ],
     fotos: fotos("para-4", [
       { file: "exterior.jpg", alt: "Frente de una cabaña para 4 con galería y asador" },
+      { file: "habitacion.jpg", alt: "Cama matrimonial con toallas listas para recibirte" },
       { file: "cocina.jpg", alt: "Comedor y cocina equipada" },
       { file: "comedor.jpg", alt: "Comedor con vista a la habitación" },
     ]),
